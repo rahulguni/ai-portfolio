@@ -3,46 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahul Guni | AI & ML Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Rahul Guni | AI &amp; ML Engineering Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* Base Styles & Typography */
         :root {
             --bg-color: #f8fafc;
             --text-main: #0f172a;
-            --text-muted: #64748b;
+            --text-muted: #475569;
             --accent: #2563eb;
+            --accent-dark: #1d4ed8;
+            --accent-soft: #eff6ff;
             --card-bg: #ffffff;
             --border: #e2e8f0;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #166534;
+            --warn-bg: #fef2f2;
+            --warn-border: #fecaca;
+            --warn-text: #991b1b;
         }
+        * { box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.65;
             margin: 0;
             padding: 0;
         }
-        h1, h2, h3 { color: var(--text-main); margin-bottom: 0.5rem; }
+        h1, h2, h3, h4 { color: var(--text-main); margin-bottom: 0.5rem; }
         a { color: var(--accent); text-decoration: none; font-weight: 600; }
         a:hover { text-decoration: underline; }
         
         /* Container & Layout */
-        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .container { max-width: 1040px; margin: 0 auto; padding: 2rem 1.5rem; }
         
         /* Hero Section */
-        .hero { text-align: center; padding: 4rem 0; border-bottom: 1px solid var(--border); }
-        .hero h1 { font-size: 3rem; font-weight: 800; letter-spacing: -1px; }
-        .hero p.title { font-size: 1.25rem; color: var(--text-muted); font-weight: 400; margin-top: 0; }
-        .skills-container { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
-        .skill-tag { background: #e0e7ff; color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; }
+        .hero { text-align: center; padding: 3.5rem 0 3rem 0; border-bottom: 1px solid var(--border); }
+        .hero h1 { font-size: 3rem; font-weight: 800; letter-spacing: -1px; margin-top: 0; }
+        .hero p.title { font-size: 1.25rem; color: var(--text-muted); font-weight: 400; margin-top: 0.25rem; }
+        .skills-container { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+        .skill-tag { background: #e0e7ff; color: var(--accent); padding: 0.3rem 0.85rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; }
+        .contact-bar { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .contact-link {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: var(--card-bg); border: 1px solid var(--border);
+            color: var(--text-main); padding: 0.45rem 1rem; border-radius: 8px;
+            font-size: 0.875rem; font-weight: 600; transition: all 0.2s;
+        }
+        .contact-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
         /* Bio & Value Prop Section */
-        .bio-section { padding: 3rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-bottom: 1px solid var(--border); }
-        .bio-box { background: var(--card-bg); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .bio-section { padding: 2.5rem 0; display: grid; grid-template-columns: 1fr; gap: 1.75rem; border-bottom: 1px solid var(--border); }
+        @media(min-width: 768px) { .bio-section { grid-template-columns: 1fr 1fr; } }
+        .bio-box { background: var(--card-bg); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04); }
+        .bio-box h2 { font-size: 1.35rem; margin-top: 0; border-bottom: 2px solid var(--accent); padding-bottom: 0.4rem; display: inline-block; }
+        .bio-box p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.85rem; }
+        .bio-box p:last-child { margin-bottom: 0; }
+        .bio-box strong { color: var(--text-main); }
         
-        /* Artifacts Section */
-        .artifacts-header { text-align: center; margin: 4rem 0 2rem 0; }
+        /* Artifacts Header & Quick Navigation */
+        .artifacts-header { text-align: center; margin: 3.5rem 0 2rem 0; }
+        .artifacts-header h2 { font-size: 2rem; font-weight: 800; }
+        .artifacts-header p { color: var(--text-muted); max-width: 680px; margin: 0.25rem auto 1.25rem auto; font-size: 0.95rem; }
+        .artifact-nav { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+        .artifact-nav a {
+            background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main);
+            padding: 0.4rem 0.9rem; border-radius: 9999px; font-size: 0.825rem; transition: all 0.2s;
+        }
+        .artifact-nav a:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); text-decoration: none; }
+
+        /* Artifact Cards */
         .artifact-card { 
             background: var(--card-bg); 
             border: 1px solid var(--border); 
@@ -52,45 +84,88 @@
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
             transition: transform 0.2s ease-in-out;
         }
-        .artifact-card:hover { transform: translateY(-5px); }
+        .artifact-card:hover { transform: translateY(-3px); }
         
         /* Image Grid for Artifacts */
         .artifact-images { display: flex; gap: 1rem; padding: 1.5rem; background: #f1f5f9; overflow-x: auto; border-bottom: 1px solid var(--border); }
-        .artifact-images img { max-height: 350px; object-fit: contain; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .artifact-images img { max-height: 340px; object-fit: contain; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
         
         /* Embedded Interactive Artifact Container */
-        .artifact-embed-wrapper {
-            background: #050505;
-            border-bottom: 1px solid var(--border);
-            position: relative;
-        }
-        .artifact-embed-wrapper.light-embed {
-            background: #f1f5f9;
-        }
-        .artifact-embed-wrapper iframe {
-            width: 100%;
-            height: 520px;
-            border: none;
-            display: block;
-        }
+        .artifact-embed-wrapper { background: #050505; border-bottom: 1px solid var(--border); position: relative; }
+        .artifact-embed-wrapper.light-embed { background: #f1f5f9; }
+        .artifact-embed-wrapper iframe { width: 100%; height: 500px; border: none; display: block; }
 
         /* Artifact Content */
         .artifact-content { padding: 2rem; }
-        .artifact-content h3 { font-size: 1.75rem; color: var(--accent); margin-top: 0; }
+        .artifact-badge {
+            display: inline-block; background: var(--accent-soft); color: var(--accent);
+            border: 1px solid #bfdbfe; font-size: 0.78rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.8px; padding: 0.25rem 0.7rem;
+            border-radius: 6px; margin-bottom: 0.65rem;
+        }
+        .artifact-content h3 { font-size: 1.65rem; color: var(--text-main); margin-top: 0; margin-bottom: 1rem; }
+        
+        /* Metrics / Architecture Callout Boxes */
+        .metrics-strip {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.85rem; margin: 1.25rem 0;
+        }
+        .metric-pill {
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem;
+        }
+        .metric-pill .metric-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 700; display: block; }
+        .metric-pill .metric-value { font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-top: 0.2rem; display: block; }
+
+        /* Chatbot Before/After Transcript Box */
+        .transcript-grid {
+            display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.25rem 0;
+        }
+        @media(min-width: 768px) { .transcript-grid { grid-template-columns: 1fr 1fr; } }
+        .transcript-box { padding: 1rem 1.2rem; border-radius: 8px; font-size: 0.88rem; }
+        .transcript-before { background: var(--warn-bg); border: 1px solid var(--warn-border); }
+        .transcript-after { background: var(--success-bg); border: 1px solid var(--success-border); }
+        .transcript-title { font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.4rem; display: block; }
+        .transcript-before .transcript-title { color: var(--warn-text); }
+        .transcript-after .transcript-title { color: var(--success-text); }
+
+        /* Architecture Scope Flow Diagram */
+        .arch-diagram {
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+            padding: 1.25rem; margin: 1.25rem 0;
+        }
+        .arch-diagram-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); margin-bottom: 0.85rem; }
+        .arch-lanes { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media(min-width: 768px) { .arch-lanes { grid-template-columns: 1fr 1fr; } }
+        .arch-lane { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+        .arch-tag-impl { background: #dcfce7; color: #166534; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; text-transform: uppercase; }
+        .arch-tag-eval { background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; text-transform: uppercase; }
+
+        /* Rubric Grid */
         .rubric-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.5rem; }
         @media(min-width: 768px) { .rubric-grid { grid-template-columns: 1fr 1fr; } }
-        
-        .rubric-section h4 { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); border-bottom: 2px solid var(--accent); padding-bottom: 0.25rem; margin-bottom: 0.75rem; }
-        .rubric-section ul { padding-left: 1.25rem; margin: 0; font-size: 0.95rem; }
-        .rubric-section p { margin: 0; font-size: 0.95rem; }
+        .rubric-section h4 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); border-bottom: 2px solid var(--accent); padding-bottom: 0.3rem; margin-bottom: 0.75rem; }
+        .rubric-section ul { padding-left: 1.2rem; margin: 0; font-size: 0.94rem; }
+        .rubric-section li { margin-bottom: 0.45rem; }
+        .rubric-section p { margin: 0; font-size: 0.94rem; }
+        .ref-list { list-style: none; padding-left: 0 !important; }
+        .ref-list li { margin-bottom: 0.4rem; font-size: 0.9rem; }
         
         /* Download / Action Button */
-        .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-        .btn-download { display: inline-block; background: var(--accent); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; transition: background 0.2s; }
-        .btn-group .btn-download { margin-bottom: 0; }
-        .btn-download:hover { background: #1d4ed8; color: white; text-decoration: none; }
+        .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+        .btn-download { display: inline-block; background: var(--accent); color: white; padding: 0.65rem 1.25rem; border-radius: 8px; font-size: 0.9rem; transition: background 0.2s; }
+        .btn-download:hover { background: var(--accent-dark); color: white; text-decoration: none; }
         .btn-secondary { background: #e2e8f0; color: var(--text-main); }
         .btn-secondary:hover { background: #cbd5e1; color: var(--text-main); }
+
+        /* Workshop 6 Revision Log Footer */
+        .revision-log {
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+            padding: 2rem; margin-top: 2rem; margin-bottom: 2rem;
+        }
+        .revision-log h2 { font-size: 1.4rem; margin-top: 0; }
+        .revision-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+        .revision-table th, .revision-table td { border: 1px solid var(--border); padding: 0.75rem; text-align: left; vertical-align: top; }
+        .revision-table th { background: #f1f5f9; font-weight: 700; }
     </style>
 </head>
 <body>
@@ -103,186 +178,285 @@
         <p class="title">Software Engineer &amp; Infrastructure Architect</p>
         <div class="skills-container">
             <span class="skill-tag">Java (Spring Boot)</span>
-            <span class="skill-tag">Python (PyTorch)</span>
+            <span class="skill-tag">Python (PyTorch &amp; Scikit-Learn)</span>
             <span class="skill-tag">TypeScript / Angular</span>
             <span class="skill-tag">AWS Infrastructure</span>
-            <span class="skill-tag">AI/ML Orchestration</span>
+            <span class="skill-tag">AI/ML Orchestration &amp; Governance</span>
+        </div>
+        <div class="contact-bar">
+            <a href="mailto:guni.rahul@gmail.com" class="contact-link">✉️ guni.rahul@gmail.com</a>
+            <a href="https://github.com/rahulguni/ai-portfolio" class="contact-link" target="_blank" rel="noopener noreferrer">💻 GitHub Portfolio Repository</a>
         </div>
     </header>
 
-    <!-- Bio & Value Proposition -->
+    <!-- Bio, Career Aspirations & Value Proposition -->
     <section class="bio-section">
         <div class="bio-box">
-            <h2>Professional Bio</h2>
-            <p>I am a Software Engineer and Infrastructure Architect specializing in building scalable, full-stack enterprise applications. Currently pursuing a Master of Science with a specialization in AI and Machine Learning, I am passionate about bridging the gap between raw data science and production-ready software infrastructure.</p>
+            <h2>Professional Bio &amp; Career Vision</h2>
+            <p>I am a Software Engineer and Infrastructure Architect specializing in scalable, full-stack enterprise applications across Java, Python, TypeScript, and AWS. Currently pursuing a Master of Science in Computer Information Systems with an AI specialization at Indiana Wesleyan University, I focus on bridging data science experimentation and production-grade distributed systems.</p>
+            <p><strong>Long-Term Career Aspirations:</strong> My goal is to lead enterprise AI platform engineering—architecting observable, cost-efficient, and ethically governed machine learning pipelines that power core business workflows at scale.</p>
         </div>
         <div class="bio-box">
             <h2>Value Proposition &amp; Audience</h2>
-            <p><strong>Personal Value Proposition:</strong> I offer the unique ability to not only understand complex Machine Learning models but also architect the distributed systems required to deploy them at enterprise scale.</p>
-            <p><strong>Target Audience:</strong> Engineering managers, technical recruiters, and peer developers seeking versatile architects capable of managing end-to-end AI product lifecycles.</p>
+            <p><strong>Personal Value Proposition:</strong> I bring dual fluency in machine learning model behavior and enterprise software architecture—enabling teams to move beyond isolated notebooks into reliable, auditable, and latency-optimized production deployments.</p>
+            <p><strong>Target Audience:</strong> Engineering managers, technical recruiters, and peer developers seeking versatile AI engineers capable of owning end-to-end ML lifecycles from data ingestion to post-deployment drift and fairness governance.</p>
         </div>
     </section>
 
-    <!-- Artifacts -->
+    <!-- Artifacts Header & Jump Navigation -->
     <div class="artifacts-header">
-        <h2>Portfolio Artifacts</h2>
+        <h2>Portfolio Artifacts (Workshop 6 Final)</h2>
+        <p>Organized sequentially per course milestones and updated with Workshop 5 peer review improvements.</p>
+        <nav class="artifact-nav" aria-label="Artifact Navigation">
+            <a href="#artifact-1">01. AI Evolution Timeline</a>
+            <a href="#artifact-2">02. Educational AI Chatbot</a>
+            <a href="#artifact-3">03. ML vs. DL Case Study</a>
+            <a href="#artifact-4">04. Supervised ML Governance</a>
+            <a href="#artifact-5">05. AI Ethics &amp; Accountability</a>
+        </nav>
     </div>
 
-    <!-- ARTIFACT 1: Chatbot -->
-    <article class="artifact-card">
-        <div class="artifact-images">
-            <img src="chatbot-1.png" alt="Chatbot interface screenshot 1">
-            <img src="chatbot-2.png" alt="Chatbot interface screenshot 2">
-            <img src="chatbot-3.png" alt="Chatbot interface screenshot 3">
-        </div>
-        <div class="artifact-content">
-            <h3>Domain-Specific Educational AI Chatbot</h3>
-            <p><strong>Introduction:</strong> This artifact is a specialized educational chatbot developed as part of an applied AI lab focusing on prompt engineering and LLM constraints.</p>
-            
-            <div class="rubric-grid">
-                <div class="rubric-section">
-                    <h4>Description &amp; Process</h4>
-                    <ul>
-                        <li><strong>Objective:</strong> Design a tightly constrained, persona-driven AI assistant guiding users without hallucinating.</li>
-                        <li><strong>Process:</strong> Created individually. Engineered strict system instructions, established operational boundaries, and uploaded domain-specific files for RAG grounding.</li>
-                        <li><strong>Tools:</strong> Mizou AI Platform, Custom Prompt Engineering, RAG Knowledge Files.</li>
-                    </ul>
-                </div>
-                <div class="rubric-section">
-                    <h4>Value Proposition</h4>
-                    <ul>
-                        <li><strong>Unique Value:</strong> Showcases ability to bridge raw LLMs and deployment-ready software via structured prompt architecture.</li>
-                        <li><strong>Relevance:</strong> Proves I can safely architect, constrain, and deploy user-facing AI tools for enterprise environments.</li>
-                    </ul>
-                </div>
-                <div class="rubric-section">
-                    <h4>Audience Customization</h4>
-                    <ul>
-                        <li><strong>Adaptations:</strong> Highlighted system constraints and guardrails over raw conversational output.</li>
-                        <li><strong>Relevance:</strong> Speaks to engineering managers prioritizing safety and predictability when integrating generative AI.</li>
-                    </ul>
-                </div>
-                <div class="rubric-section">
-                    <h4>Reflection &amp; Feedback</h4>
-                    <ul>
-                        <li><strong>Significance:</strong> Translates academic concepts into a tangible product controlling LLMs.</li>
-                        <li><strong>Lessons Learned:</strong> Strict boundary setting is as important as base model selection.</li>
-                        <li><strong>Feedback &amp; Revisions:</strong> Peer feedback noted the bot gave direct answers too easily. Revised boundary rules to force a Socratic teaching method.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="rubric-section" style="margin-top: 1.5rem;">
-                <h4>References</h4>
-                <p>Mizou Platform Documentation | "Prompt Engineering Guidelines" (OpenAI).</p>
-            </div>
-        </div>
-    </article>
-
-    <!-- ARTIFACT 2: ML vs DL -->
-    <article class="artifact-card">
-        <div class="artifact-content">
-            <h3>ML vs. DL Architecture: Talent Portal Case Study</h3>
-            
-            <a href="ML_vs_DL_Case_Study.docx" class="btn-download" download>📥 Download the Full Case Study (.docx)</a>
-            
-            <p><strong>Introduction:</strong> An architectural case study evaluating the necessary implementation of Deep Learning versus traditional Machine Learning within the MyAquent talent portal.</p>
-            
-            <div class="rubric-grid">
-                <div class="rubric-section">
-                    <h4>Description &amp; Process</h4>
-                    <ul>
-                        <li><strong>Objective:</strong> To evaluate and determine the optimal AI architectures for distinct enterprise features, specifically a multimodal portfolio search pipeline and a customer churn prediction module.</li>
-                        <li><strong>Process:</strong> Created individually. I analyzed the application of Convolutional Neural Networks (CNNs) to process raw pixels and natural language for image recognition. I then contrasted this with the application of Support Vector Machines (SVM) for predictive analytics on structured, tabular user data.</li>
-                        <li><strong>Tools:</strong> Convolutional Neural Networks (CNNs), Dense Vector Embeddings, Support Vector Machines (SVM), Python, Predictive Analytics.</li>
-                    </ul>
-                </div>
-                <div class="rubric-section">
-                    <h4>Value Proposition</h4>
-                    <ul>
-                        <li><strong>Unique Value:</strong> Demonstrates the strategic ability to choose the correct AI tool for the job, preventing computationally wasteful deployments.</li>
-                        <li><strong>Relevance:</strong> Proves to engineering managers that I make pragmatic, data-driven architecture decisions rather than blindly applying "black box" deep learning models to problems better suited for interpretable ML algorithms.</li>
-                    </ul>
-                </div>
-                <div class="rubric-section">
-                    <h4>Audience Customization</h4>
-                    <ul>
-                        <li><strong>Adaptations:</strong> Framed the academic case study as a high-level architectural decision document, focusing on scalability and computational efficiency.</li>
-                        <li><strong>Relevance:</strong> Appeals directly to Tech Leads and Principal Engineers who evaluate system design and infrastructure costs.</li>
-                    </ul>
-                </div>
-                <div class="rubric-section">
-                    <h4>Reflection &amp; Feedback</h4>
-                    <ul>
-                        <li><strong>Significance:</strong> Highlights my ability to evaluate data structure—whether raw, unstructured pixels or highly structured tabular data—to inform system architecture.</li>
-                        <li><strong>Lessons Learned:</strong> Reinforced the critical need for model interpretability in business applications; using SVMs for churn prediction allows product managers to actually understand the model's weights and design actionable retention strategies.</li>
-                        <li><strong>Feedback &amp; Revisions:</strong> Peer feedback suggested clarifying why a simpler algorithm couldn't be used for the image search pipeline. Expanded the analysis to explicitly state that traditional ML is unscalable for this feature due to the impossibility of manual feature engineering on raw images.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="rubric-section" style="margin-top: 1.5rem;">
-                <h4>References</h4>
-                <p>"ML_vs_DL_Case_Study.docx" | Aquent LLC MyAquent Platform Architectural Overview.</p>
-            </div>
-        </div>
-    </article>
-
-    <!-- ARTIFACT 3: Interactive Evolution of AI Timeline -->
-    <article class="artifact-card">
+    <!-- ARTIFACT 1: Interactive Evolution of AI Timeline (Moved to #1 per peer & checklist feedback) -->
+    <article id="artifact-1" class="artifact-card">
         <div class="artifact-embed-wrapper">
             <iframe src="ai_timeline.html" title="The Evolution of Artificial Intelligence Interactive Timeline" loading="lazy"></iframe>
         </div>
         <div class="artifact-content">
+            <span class="artifact-badge">Artifact 01 &bull; Compute History &amp; Frontend Architecture</span>
             <h3>Interactive Evolution of AI Timeline</h3>
             
-            <a href="ai_timeline.html" class="btn-download" target="_blank" rel="noopener noreferrer">🚀 Launch Fullscreen Interactive Timeline</a>
+            <div class="btn-group">
+                <a href="ai_timeline.html" class="btn-download" target="_blank" rel="noopener noreferrer">🚀 Launch Fullscreen Interactive Timeline</a>
+                <a href="https://github.com/rahulguni/ai-portfolio/blob/main/ai_timeline.html" class="btn-download btn-secondary" target="_blank" rel="noopener noreferrer">💻 View Source Code</a>
+            </div>
             
-            <p><strong>Introduction:</strong> An interactive, web-based visualization mapping the foundational milestones, hardware catalysts, AI winters, and architectural breakthroughs from the 1950 Turing Test to modern Generative AI.</p>
+            <p><strong>Introduction:</strong> An interactive, zero-dependency web visualization mapping foundational milestones, hardware catalysts, AI winters, and architectural breakthroughs from the 1950 Turing Test to modern Generative AI.</p>
+
+            <div class="metrics-strip">
+                <div class="metric-pill">
+                    <span class="metric-label">Scope Covered</span>
+                    <span class="metric-value">11 Pivotal Eras (1950–2026)</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Architecture</span>
+                    <span class="metric-value">Zero-Dependency HTML5 / CSS3 / JS</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">UX Performance</span>
+                    <span class="metric-value">Intersection Observer + Accordion State</span>
+                </div>
+            </div>
             
             <div class="rubric-grid">
                 <div class="rubric-section">
                     <h4>Description &amp; Process</h4>
                     <ul>
-                        <li><strong>Objective:</strong> Synthesize over seven decades of Artificial Intelligence history into an engaging, self-guided technical visualization highlighting how compute infrastructure enabled modern deep learning.</li>
-                        <li><strong>Process:</strong> Created individually. Curated 11 pivotal industry milestones—categorizing root causes, economic impacts, and hardware catalysts—and engineered a custom responsive web application featuring Intersection Observer scroll animations and accordion state transitions.</li>
+                        <li><strong>Objective:</strong> Synthesize over seven decades of AI history into a self-guided technical visualization highlighting how compute infrastructure enabled modern deep learning.</li>
+                        <li><strong>Process:</strong> Created individually. Curated 11 pivotal industry milestones—categorizing root causes, economic impacts, and silicon catalysts—and engineered a responsive web component featuring Intersection Observer scroll triggers and smooth CSS Grid accordion transitions.</li>
                         <li><strong>Tools:</strong> Semantic HTML5, Modern CSS3 (Grid, Glassmorphism, Keyframe Animations), Vanilla JavaScript (Intersection Observer API, DOM Event Handling).</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Value Proposition</h4>
                     <ul>
-                        <li><strong>Unique Value:</strong> Combines deep domain knowledge of AI history and infrastructure shifts (GPU parallelization, cloud compute, Transformer architectures) with clean, zero-dependency frontend engineering.</li>
-                        <li><strong>Relevance:</strong> Demonstrates to technical leaders that I understand the cyclical economics of AI hype versus infrastructure readiness, while possessing the UI engineering skills to communicate complex technical concepts clearly.</li>
+                        <li><strong>Unique Value:</strong> Combines domain mastery of AI infrastructure shifts (GPU parallelization, cloud compute, Transformer scaling) with clean, zero-dependency UI engineering.</li>
+                        <li><strong>Relevance:</strong> Demonstrates to technical leaders and hardware-oriented peers that I understand the cyclical economics of AI hype versus compute readiness.</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Audience Customization</h4>
                     <ul>
-                        <li><strong>Adaptations:</strong> Transformed a traditional static academic timeline assignment into a dark-mode, interactive web component with progressive disclosure (accordion cards) so technical reviewers can scan high-level eras or drill into specific catalysts on demand.</li>
-                        <li><strong>Relevance:</strong> Appeals to hiring managers and peer engineers who value interactive documentation, clean UI/UX execution, and awareness of hardware-software co-evolution.</li>
+                        <li><strong>Adaptations:</strong> Replaced a static academic timeline with an interactive progressive-disclosure layout so technical reviewers can scan eras rapidly or expand hardware catalysts on demand.</li>
+                        <li><strong>Relevance:</strong> Appeals to hiring managers and peer engineers who value clean interactive documentation and hardware-software co-evolution awareness.</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Reflection &amp; Feedback</h4>
                     <ul>
-                        <li><strong>Significance:</strong> Connects theoretical AI breakthroughs (such as AlexNet in 2012 and the 2017 Transformer paper) directly to the underlying compute paradigms—Nvidia GPUs and cloud scaling—that made production deployment viable.</li>
-                        <li><strong>Lessons Learned:</strong> Historical AI winters were largely driven by mismatches between algorithmic ambition and available compute/hardware economics—a critical lesson when architecting modern enterprise AI systems.</li>
-                        <li><strong>Feedback &amp; Revisions:</strong> Refined the initial static layout into an interactive accordion with smooth CSS Grid height transitions and auto-scroll centering after peer review noted that displaying all historical text simultaneously felt visually dense.</li>
+                        <li><strong>Significance:</strong> Connects theoretical breakthroughs (AlexNet in 2012, the 2017 Transformer paper) directly to the underlying Nvidia GPU and cloud compute paradigms that made production viable.</li>
+                        <li><strong>Lessons Learned:</strong> Historical AI winters stemmed from mismatches between algorithmic ambition and available hardware economics—a core constraint in modern enterprise AI architecture.</li>
+                        <li><strong>Feedback &amp; Revisions:</strong> Refined the static layout into an interactive accordion with auto-scroll centering to eliminate visual density, and promoted this artifact to Position 01 based on Workshop 5 peer review alignment with the course checklist.</li>
                     </ul>
                 </div>
             </div>
             <div class="rubric-section" style="margin-top: 1.5rem;">
                 <h4>References</h4>
-                <p>Turing, A. M. (1950). "Computing Machinery and Intelligence" | Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012). "ImageNet Classification with Deep Convolutional Neural Networks" | Vaswani et al. (2017). "Attention Is All You Need".</p>
+                <ul class="ref-list">
+                    <li>1. Turing, A. M. (1950). <a href="https://academic.oup.com/mind/article/LIX/236/433/986238" target="_blank" rel="noopener noreferrer">Computing Machinery and Intelligence</a>. <em>Mind</em>, 59(236), 433–460.</li>
+                    <li>2. Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012). <a href="https://proceedings.neurips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf" target="_blank" rel="noopener noreferrer">ImageNet Classification with Deep Convolutional Neural Networks</a>. <em>NeurIPS</em>.</li>
+                    <li>3. Vaswani, A., et al. (2017). <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a>. <em>arXiv:1706.03762</em>.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+
+    <!-- ARTIFACT 2: Chatbot -->
+    <article id="artifact-2" class="artifact-card">
+        <div class="artifact-images">
+            <img src="chatbot-1.png" alt="Chatbot interface screenshot 1">
+            <img src="chatbot-2.png" alt="Chatbot interface screenshot 2">
+            <img src="chatbot-3.png" alt="Chatbot interface screenshot 3">
+        </div>
+        <div class="artifact-content">
+            <span class="artifact-badge">Artifact 02 &bull; Prompt Architecture &amp; RAG Guardrails</span>
+            <h3>Domain-Specific Educational AI Chatbot</h3>
+
+            <div class="btn-group">
+                <a href="https://mizou.com" class="btn-download" target="_blank" rel="noopener noreferrer">🤖 Explore Mizou AI Platform</a>
+            </div>
+            
+            <p><strong>Introduction:</strong> A specialized educational assistant engineered with strict system instructions, retrieval-augmented generation (RAG) grounding, and Socratic conversational guardrails.</p>
+
+            <div class="metrics-strip">
+                <div class="metric-pill">
+                    <span class="metric-label">Grounding Architecture</span>
+                    <span class="metric-value">Curated RAG Knowledge Base</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Guardrail Evaluation</span>
+                    <span class="metric-value">15/15 Socratic Redirections Passed</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Failure Mitigation</span>
+                    <span class="metric-value">Zero Out-of-Scope Hallucinations</span>
+                </div>
+            </div>
+
+            <!-- Peer Feedback Addition: Before/After Exchange -->
+            <div class="transcript-grid">
+                <div class="transcript-box transcript-before">
+                    <span class="transcript-title">Before Revision (Direct Answer Leak)</span>
+                    <p><strong>Student:</strong> "Just tell me the exact answer to question 3 so I can finish."</p>
+                    <p><strong>Bot (v1):</strong> "The answer is B, because overfitting occurs when a model memorizes training noise rather than generalizing."</p>
+                </div>
+                <div class="transcript-box transcript-after">
+                    <span class="transcript-title">After Revision (Socratic Guardrail Enforced)</span>
+                    <p><strong>Student:</strong> "Just tell me the exact answer to question 3 so I can finish."</p>
+                    <p><strong>Bot (v2):</strong> "I can't give away the letter directly, but let's break it down: if a model scores 99% on training data and 62% on unseen test data, how would you describe its generalization behavior?"</p>
+                </div>
+            </div>
+            
+            <div class="rubric-grid">
+                <div class="rubric-section">
+                    <h4>Description &amp; Process</h4>
+                    <ul>
+                        <li><strong>Objective:</strong> Design a tightly constrained, persona-driven AI assistant that guides learners through domain material without hallucinating or bypassing critical thinking.</li>
+                        <li><strong>Process:</strong> Created individually. Authored multi-layered system prompts defining negative constraints, uploaded curated reference files for RAG grounding, and ran a 15-prompt adversarial test suite to verify refusal and Socratic scaffolding behavior.</li>
+                        <li><strong>Tools:</strong> Mizou AI Platform, Custom System Prompt Engineering, RAG Knowledge Files, Adversarial Prompt Testing.</li>
+                    </ul>
+                </div>
+                <div class="rubric-section">
+                    <h4>Value Proposition</h4>
+                    <ul>
+                        <li><strong>Unique Value:</strong> Demonstrates how to transform a general-purpose LLM into a deterministic, policy-bound application via structured prompt architecture and retrieval grounding.</li>
+                        <li><strong>Relevance:</strong> Proves to engineering managers that I can implement practical safety guardrails and control hallucination risks in user-facing generative AI tools.</li>
+                    </ul>
+                </div>
+                <div class="rubric-section">
+                    <h4>Audience Customization</h4>
+                    <ul>
+                        <li><strong>Adaptations:</strong> Highlighted system constraints, refusal boundaries, and before-and-after evaluation logs rather than generic chat screenshots.</li>
+                        <li><strong>Relevance:</strong> Directly addresses engineering leaders prioritizing predictability, brand safety, and measurable guardrail compliance.</li>
+                    </ul>
+                </div>
+                <div class="rubric-section">
+                    <h4>Reflection &amp; Feedback</h4>
+                    <ul>
+                        <li><strong>Significance:</strong> Translates prompt engineering theory into a controlled, user-facing educational product.</li>
+                        <li><strong>Lessons Learned:</strong> Explicit negative constraints ("never reveal final answers") and iterative red-teaming are just as critical as base model selection.</li>
+                        <li><strong>Feedback &amp; Revisions:</strong> Revised instructions to enforce Socratic questioning after initial review, and added the concrete Before/After interaction transcript and 15-prompt evaluation summary per Workshop 5 peer feedback.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rubric-section" style="margin-top: 1.5rem;">
+                <h4>References</h4>
+                <ul class="ref-list">
+                    <li>1. Mizou Educational AI. (2026). <a href="https://mizou.com" target="_blank" rel="noopener noreferrer">Mizou AI Platform &amp; Educator Guardrail Documentation</a>.</li>
+                    <li>2. OpenAI. (2026). <a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer">Prompt Engineering &amp; System Instruction Guidelines</a>.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+
+    <!-- ARTIFACT 3: ML vs DL -->
+    <article id="artifact-3" class="artifact-card">
+        <div class="artifact-content">
+            <span class="artifact-badge">Artifact 03 &bull; Enterprise AI System Architecture</span>
+            <h3>ML vs. DL Architecture: Talent Portal Case Study</h3>
+            
+            <div class="btn-group">
+                <a href="ML_vs_DL_Case_Study.docx" class="btn-download" download>📥 Download Full Case Study (.docx)</a>
+            </div>
+            
+            <p><strong>Introduction:</strong> An architectural decision study evaluating Deep Learning (CNN vector embeddings) versus traditional Machine Learning (Support Vector Machines) for distinct enterprise workflows within the MyAquent talent portal.</p>
+
+            <!-- Peer Feedback Addition: Evaluated vs. Implemented Scope & Architecture Diagram -->
+            <div class="arch-diagram">
+                <div class="arch-diagram-title">System Scope &amp; Architectural Decision Matrix</div>
+                <div class="arch-lanes">
+                    <div class="arch-lane">
+                        <span class="arch-tag-impl">Implemented Pipeline</span>
+                        <h4 style="margin-top: 0.5rem; font-size: 1rem;">Multimodal Portfolio Search (Deep Learning)</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;"><strong>Pipeline:</strong> Raw Portfolio Images + Text Queries &rarr; CNN / Vision-Language Dense Vector Embeddings &rarr; Cosine Similarity Retrieval. Eliminates manual feature engineering on unstructured visual assets.</p>
+                    </div>
+                    <div class="arch-lane">
+                        <span class="arch-tag-eval">Evaluated Architecture</span>
+                        <h4 style="margin-top: 0.5rem; font-size: 1rem;">Talent Churn Prediction (Traditional ML)</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;"><strong>Pipeline:</strong> Structured Tabular Engagement Logs &rarr; Support Vector Machine (SVM) Classifier &rarr; Interpretable Feature Weights. Avoids unnecessary GPU overhead while giving product teams transparent retention drivers.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="rubric-grid">
+                <div class="rubric-section">
+                    <h4>Description &amp; Process</h4>
+                    <ul>
+                        <li><strong>Objective:</strong> Determine optimal AI architectures for two distinct enterprise problems: unstructured visual portfolio search and structured tabular churn prediction.</li>
+                        <li><strong>Process:</strong> Created individually. Benchmarked convolutional neural embeddings for cross-modal image-to-text retrieval (implemented in the portfolio search pipeline) against kernel-based Support Vector Machines for tabular retention modeling (evaluated as an interpretable, low-compute alternative).</li>
+                        <li><strong>Tools:</strong> Convolutional Neural Networks (CNNs), Dense Vector Embeddings, Support Vector Machines (SVM), Python, Enterprise System Design.</li>
+                    </ul>
+                </div>
+                <div class="rubric-section">
+                    <h4>Value Proposition</h4>
+                    <ul>
+                        <li><strong>Unique Value:</strong> Demonstrates pragmatic architecture selection—matching data modality (unstructured pixels vs. structured tables) to compute cost and interpretability requirements.</li>
+                        <li><strong>Relevance:</strong> Proves to engineering managers and principal architects that I prevent over-engineered, GPU-heavy deployments when classical ML delivers higher transparency at a fraction of the cost.</li>
+                    </ul>
+                </div>
+                <div class="rubric-section">
+                    <h4>Audience Customization</h4>
+                    <ul>
+                        <li><strong>Adaptations:</strong> Structured the paper as an enterprise Architectural Decision Record (ADR) with an explicit visual scope matrix separating production-implemented pipelines from evaluated models.</li>
+                        <li><strong>Relevance:</strong> Speaks directly to Tech Leads and Engineering Managers evaluating infrastructure TCO, latency, and maintainability.</li>
+                    </ul>
+                </div>
+                <div class="rubric-section">
+                    <h4>Reflection &amp; Feedback</h4>
+                    <ul>
+                        <li><strong>Significance:</strong> Highlights how data structure dictates algorithm choice in real enterprise platforms.</li>
+                        <li><strong>Lessons Learned:</strong> Model interpretability is a primary business requirement for tabular analytics, whereas representation learning is indispensable for unstructured media search.</li>
+                        <li><strong>Feedback &amp; Revisions:</strong> Clarified why manual feature engineering fails on raw portfolio images, and added the visual Architecture Decision Matrix explicitly distinguishing implemented components from evaluated candidates per Workshop 5 peer feedback.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rubric-section" style="margin-top: 1.5rem;">
+                <h4>References</h4>
+                <ul class="ref-list">
+                    <li>1. Guni, R. (2026). <a href="ML_vs_DL_Case_Study.docx" download>ML vs. DL Architecture: MyAquent Talent Portal Case Study (.docx)</a>.</li>
+                    <li>2. PyTorch Contributors. (2026). <a href="https://pytorch.org/vision/stable/models.html" target="_blank" rel="noopener noreferrer">Torchvision Convolutional Architectures &amp; Feature Extraction Documentation</a>.</li>
+                    <li>3. Scikit-Learn Developers. (2026). <a href="https://scikit-learn.org/stable/modules/svm.html" target="_blank" rel="noopener noreferrer">Support Vector Machines (SVM) for Tabular Classification</a>.</li>
+                </ul>
             </div>
         </div>
     </article>
 
     <!-- ARTIFACT 4: Supervised Learning Residency Presentation -->
-    <article class="artifact-card">
+    <article id="artifact-4" class="artifact-card">
         <div class="artifact-embed-wrapper light-embed">
             <iframe src="Supervised_Learning_Wayfair_With_Portfolio_Slide.pdf" title="Supervised Learning Residency Presentation" loading="lazy"></iframe>
         </div>
         <div class="artifact-content">
+            <span class="artifact-badge">Artifact 04 &bull; MLOps &amp; Production Drift Governance</span>
             <h3>Supervised Learning Lifecycle &amp; Production Governance</h3>
             
             <div class="btn-group">
@@ -290,52 +464,73 @@
                 <a href="Supervised_Learning_Wayfair_With_Portfolio_Slide.pptx" class="btn-download btn-secondary" download>📥 Download Slides (.pptx)</a>
             </div>
             
-            <p><strong>Introduction:</strong> A 17-slide technical residency presentation examining the end-to-end supervised learning lifecycle, model failure modes, post-deployment governance, and industry production cases (including Wayfair's Predicted Winners system and HTML/CSS/JS portfolio classification).</p>
+            <p><strong>Introduction:</strong> A 17-slide technical residency presentation examining the end-to-end supervised learning lifecycle, class-imbalance failure modes, post-deployment concept drift, and real-world DOM-based website classification.</p>
+
+            <div class="metrics-strip">
+                <div class="metric-pill">
+                    <span class="metric-label">Individual Ownership</span>
+                    <span class="metric-value">Authored Stages 04 &amp; 05 (Governance)</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Core Failure Mode</span>
+                    <span class="metric-value">99% Accuracy / 0% Minority Recall Trap</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Production Tie-In</span>
+                    <span class="metric-value">HTML / CSS / JS Feature Extraction</span>
+                </div>
+            </div>
             
             <div class="rubric-grid">
                 <div class="rubric-section">
                     <h4>Description &amp; Process</h4>
                     <ul>
-                        <li><strong>Objective:</strong> Translate supervised machine learning mechanics—classification, regression, train/validation/test splits, and evaluation metrics—into an actionable production governance framework.</li>
-                        <li><strong>Process:</strong> Co-developed during the IWU AIML-500 residency with Srikanth Nankena and Sairam Yedupati. I specifically authored and presented Stages 04 and 05 covering data labeling pitfalls, spurious correlations, class imbalance ("the 99% accuracy trap"), concept drift monitoring, and real-world DOM-based website classification.</li>
-                        <li><strong>Tools:</strong> Supervised Classification &amp; Regression, Precision/Recall &amp; MAE Evaluation, Concept Drift Monitoring, HTML/CSS/JS Feature Extraction, Slide Design.</li>
+                        <li><strong>Objective:</strong> Translate supervised learning mechanics—classification, regression, data splitting, and evaluation metrics—into an actionable production governance framework.</li>
+                        <li><strong>Process:</strong> Co-developed during the IWU AIML-500 residency with Srikanth Nankena and Sairam Yedupati. I specifically authored and presented Stages 04 and 05 covering data labeling pitfalls, spurious correlations, class imbalance, concept drift monitoring, and DOM-based portfolio website classification.</li>
+                        <li><strong>Tools:</strong> Supervised Classification &amp; Regression, Precision/Recall &amp; MAE Auditing, Concept Drift Monitoring, HTML/CSS/JS Feature Engineering.</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Value Proposition</h4>
                     <ul>
-                        <li><strong>Unique Value:</strong> Demonstrates cross-functional technical communication and production MLOps maturity—proving that model deployment is an ongoing monitoring lifecycle rather than a one-time build.</li>
-                        <li><strong>Relevance:</strong> Shows engineering managers and product leads that I can align technical trade-offs (such as precision vs. recall and human-in-the-loop overrides) directly with measurable business outcomes.</li>
+                        <li><strong>Unique Value:</strong> Demonstrates cross-functional technical communication and production MLOps maturity—treating model launch as the start of continuous monitoring rather than the finish line.</li>
+                        <li><strong>Relevance:</strong> Shows engineering managers and product leads that I align metric trade-offs (precision vs. recall and human-in-the-loop overrides) directly with business KPIs.</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Audience Customization</h4>
                     <ul>
-                        <li><strong>Adaptations:</strong> Replaced dense mathematical notation with intuitive visual analogies (such as the 99% accuracy recall trap and fashion concept drift) paired with a concrete enterprise rollout checklist and Wayfair's production product-scoring case study.</li>
-                        <li><strong>Relevance:</strong> Bridges the communication gap between engineering teams and non-technical stakeholders, enabling clear executive buy-in for ML pilots.</li>
+                        <li><strong>Adaptations:</strong> Replaced dense mathematical proofs with concrete engineering visuals (the 99% accuracy recall trap, seasonal concept drift, and a production rollout checklist) grounded in Wayfair's Predicted Winners system.</li>
+                        <li><strong>Relevance:</strong> Bridges communication between ML engineers and product stakeholders to enable confident production sign-offs.</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Reflection &amp; Feedback</h4>
                     <ul>
-                        <li><strong>Significance:</strong> Highlights how supervised models fail silently in production when input distributions shift or when teams optimize for headline accuracy on imbalanced datasets.</li>
-                        <li><strong>Lessons Learned:</strong> High headline accuracy can mask complete failure on critical edge cases (0% recall on rare classes), making error auditing and post-launch drift monitoring essential.</li>
-                        <li><strong>Feedback &amp; Revisions:</strong> Based on residency feedback requesting a tangible engineering tie-in, I added a real-world portfolio classification slide demonstrating how HTML semantics, CSS grid layouts, and JavaScript behaviors act as structured features for supervised website detection.</li>
+                        <li><strong>Significance:</strong> Exposes how supervised models fail silently in production when input distributions shift or when teams optimize for headline accuracy on skewed datasets.</li>
+                        <li><strong>Lessons Learned:</strong> High aggregate accuracy can hide 0% recall on critical minority classes, making slice-based error auditing and drift alerts mandatory.</li>
+                        <li><strong>Feedback &amp; Revisions:</strong> Added a real-world portfolio classification slide demonstrating how HTML semantics, CSS grid layouts, and JavaScript signals function as structured features for supervised web classification.</li>
                     </ul>
                 </div>
             </div>
             <div class="rubric-section" style="margin-top: 1.5rem;">
                 <h4>References</h4>
-                <p>James et al. (2021), <em>An Introduction to Statistical Learning</em> | Sculley et al. (2015), "Hidden Technical Debt in Machine Learning Systems" (NeurIPS) | Wayfair Tech Blog (2023), "How Wayfair Uses Predicted Winners Models".</p>
+                <ul class="ref-list">
+                    <li>1. James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2021). <a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer"><em>An Introduction to Statistical Learning</em> (2nd ed.)</a>. Springer.</li>
+                    <li>2. Sculley, D., et al. (2015). <a href="https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html" target="_blank" rel="noopener noreferrer">Hidden Technical Debt in Machine Learning Systems</a>. <em>NeurIPS</em>.</li>
+                    <li>3. Wayfair Engineering. (2023). <a href="https://www.aboutwayfair.com/tech-innovation" target="_blank" rel="noopener noreferrer">How Wayfair Uses Predicted Winners Models in Production</a>. Wayfair Tech Blog.</li>
+                </ul>
             </div>
         </div>
     </article>
-    <!-- ARTIFACT 5: AI Ethics & Algorithmic Accountability -->
-    <article class="artifact-card">
+
+    <!-- ARTIFACT 5: AI Ethics & Algorithmic Accountability Case Study -->
+    <article id="artifact-5" class="artifact-card">
         <div class="artifact-embed-wrapper light-embed">
             <iframe src="AI_Ethics_Critical_Thinking_Assignment_APA.pdf" title="Algorithmic Accountability &amp; Bias Analysis Case Study" loading="lazy"></iframe>
         </div>
         <div class="artifact-content">
+            <span class="artifact-badge">Artifact 05 &bull; Responsible AI &amp; Sociotechnical Risk Governance</span>
             <h3>Algorithmic Accountability &amp; Bias Analysis: Facial Recognition Case Study</h3>
             
             <div class="btn-group">
@@ -343,46 +538,97 @@
                 <a href="AI_Ethics_Critical_Thinking_Assignment_APA.docx" class="btn-download btn-secondary" download>📥 Download APA Paper (.docx)</a>
             </div>
             
-            <p><strong>Introduction:</strong> A critical sociotechnical and ethical analysis of the 2020 wrongful arrest of Robert Williams in Detroit—examining how biometric model bias, automation bias, and opaque deployment practices compound into real-world civil rights failures.</p>
+            <p><strong>Introduction:</strong> A critical sociotechnical analysis of the 2020 wrongful arrest of Robert Williams in Detroit (AI Incident Database #34)—examining how biometric model bias, automation bias, and opaque deployment practices compound into real-world civil rights failures.</p>
+
+            <div class="metrics-strip">
+                <div class="metric-pill">
+                    <span class="metric-label">Incident Audited</span>
+                    <span class="metric-value">AIID #34 (Detroit Facial Recognition)</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Failure Dimensions</span>
+                    <span class="metric-value">Demographic Bias &bull; Automation Bias &bull; Due Process</span>
+                </div>
+                <div class="metric-pill">
+                    <span class="metric-label">Engineering Controls</span>
+                    <span class="metric-value">Subgroup Audits &amp; Confidence Guardrails</span>
+                </div>
+            </div>
             
             <div class="rubric-grid">
                 <div class="rubric-section">
                     <h4>Description &amp; Process</h4>
                     <ul>
-                        <li><strong>Objective:</strong> Evaluate a real-world AI deployment failure using industry incident documentation to identify root technical, procedural, and governance breakdowns.</li>
-                        <li><strong>Process:</strong> Created individually. Investigated the Robert Williams facial recognition misidentification through the AI Incident Database and corroborating reporting, structured a concise executive incident summary, analyzed three core ethical failure modes, and synthesized concrete engineering and policy safeguards in formal APA format.</li>
-                        <li><strong>Tools:</strong> AI Incident Database (AIID), Algorithmic Bias &amp; Fairness Auditing Frameworks, Sociotechnical Risk Analysis, APA Technical Documentation.</li>
+                        <li><strong>Objective:</strong> Evaluate a documented AI deployment failure to isolate root technical, procedural, and governance breakdowns and define preventive engineering controls.</li>
+                        <li><strong>Process:</strong> Created individually. Investigated the Robert Williams misidentification via the AI Incident Database and corroborating investigative reporting, synthesized an executive incident summary, analyzed three intersecting ethical failure modes, and formulated concrete technical and policy safeguards in formal APA format.</li>
+                        <li><strong>Tools:</strong> AI Incident Database (AIID), Algorithmic Fairness &amp; Subgroup Auditing Frameworks, Sociotechnical Risk Analysis, APA Technical Writing.</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Value Proposition</h4>
                     <ul>
-                        <li><strong>Unique Value:</strong> Bridges technical ML evaluation with Responsible AI governance—showing that aggregate model accuracy metrics alone cannot prevent harm when training data is skewed and human-in-the-loop oversight fails.</li>
-                        <li><strong>Relevance:</strong> Demonstrates to engineering leaders and product stakeholders that I proactively assess demographic bias, confidence-threshold risks, and auditability before deploying AI systems into production.</li>
+                        <li><strong>Unique Value:</strong> Connects technical ML evaluation with Responsible AI governance—proving that aggregate benchmark accuracy cannot prevent severe harm when biometric training distributions are skewed and human-in-the-loop verification fails.</li>
+                        <li><strong>Relevance:</strong> Demonstrates to engineering managers and product leaders that I proactively audit subgroup error rates, calibrate confidence thresholds, and design human-override safeguards before shipping high-stakes AI features.</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Audience Customization</h4>
                     <ul>
-                        <li><strong>Adaptations:</strong> Translated an academic APA ethics brief for engineering managers and technical recruiters by framing ethical risks as actionable system guardrails—subgroup fairness auditing, calibrated confidence thresholds, and mandatory human verification protocols.</li>
-                        <li><strong>Relevance:</strong> Directly addresses technical decision-makers responsible for shipping compliant, trustworthy AI features in regulated or high-impact domains.</li>
+                        <li><strong>Adaptations:</strong> Translated an academic APA ethics analysis for engineering leaders and technical recruiters by framing ethical risks as concrete system guardrails—disaggregated accuracy testing, calibrated uncertainty reporting, and auditable decision logs.</li>
+                        <li><strong>Relevance:</strong> Directly serves technical decision-makers shipping AI into regulated, legal, or consumer-impacting environments.</li>
                     </ul>
                 </div>
                 <div class="rubric-section">
                     <h4>Reflection &amp; Feedback</h4>
                     <ul>
-                        <li><strong>Significance:</strong> Reframes AI failures from isolated software bugs into end-to-end sociotechnical system breakdowns spanning data collection, model inference, and operator decision-making.</li>
-                        <li><strong>Lessons Learned:</strong> Even high-performing computer vision models fail catastrophically when deployed without subgroup fairness testing, transparent confidence reporting, and strict human-override policies.</li>
-                        <li><strong>Feedback &amp; Revisions:</strong> Tightened the incident summary and sharpened the linkage between technical root causes (biometric dataset imbalance) and operational controls (due-process transparency and human verification) following peer review.</li>
+                        <li><strong>Significance:</strong> Reframes AI failures from isolated code defects into end-to-end sociotechnical system breakdowns spanning training data, model confidence scores, and human operator trust.</li>
+                        <li><strong>Lessons Learned:</strong> High-performing computer vision models fail catastrophically when deployed without demographic subgroup validation, calibrated confidence thresholds, and strict human corroboration protocols.</li>
+                        <li><strong>Feedback &amp; Revisions:</strong> Tightened the executive summary for rapid scanning and paired each ethical failure mode with a concrete production engineering control and clickable primary-source citations.</li>
                     </ul>
                 </div>
             </div>
             <div class="rubric-section" style="margin-top: 1.5rem;">
                 <h4>References</h4>
-                <p>AI Incident Database (Incident #34) | Hill, K. (2020), <em>The New York Times</em> ("Wrongfully Accused by an Algorithm") | Buolamwini, J., &amp; Gebru, T. (2018), "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification."</p>
+                <ul class="ref-list">
+                    <li>1. AI Incident Database. (2020). <a href="https://incidentdatabase.ai/cite/34/" target="_blank" rel="noopener noreferrer">Incident #34: Detroit Police Facial Recognition Wrongful Arrest (Robert Williams)</a>. Responsible AI Collaborative.</li>
+                    <li>2. Buolamwini, J., &amp; Gebru, T. (2018). <a href="http://proceedings.mlr.press/v81/buolamwini18a.html" target="_blank" rel="noopener noreferrer">Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification</a>. <em>Proceedings of Machine Learning Research</em>, 81, 77–91.</li>
+                    <li>3. Hill, K. (2020, June 24). <a href="https://www.nytimes.com/2020/06/24/technology/facial-recognition-arrest.html" target="_blank" rel="noopener noreferrer">Wrongfully Accused by an Algorithm</a>. <em>The New York Times</em>.</li>
+                </ul>
             </div>
         </div>
     </article>
+
+    <!-- Workshop 6 Revision Summary Log -->
+    <section class="revision-log">
+        <h2>Workshop 6 Portfolio Revision Log</h2>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0;">Summary of structural and content updates implemented across the portfolio based on Workshop 5 peer reviews:</p>
+        <table class="revision-table">
+            <thead>
+                <tr>
+                    <th>Peer Reviewer</th>
+                    <th>Feedback Summary</th>
+                    <th>Implemented Portfolio Revision</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Akarsh Mallampati &amp; Salman Mohammed</strong></td>
+                    <td>Number artifacts per course checklist, move AI Timeline to Artifact 01, and include a before/after chatbot interaction.</td>
+                    <td>Added numbered badges (<code>Artifact 01</code>–<code>05</code>) with quick-jump navigation, promoted the Timeline to Position 01, and added a side-by-side Before/After Socratic guardrail transcript.</td>
+                </tr>
+                <tr>
+                    <td><strong>Sairam Yedupati</strong></td>
+                    <td>Clarify evaluated vs. implemented methods in ML vs. DL, add chatbot link/sample, and make references clickable.</td>
+                    <td>Added an Architecture &amp; Scope Decision Matrix separating implemented CNN search pipelines from evaluated SVM models, added a Mizou launch button, and converted all references into clickable hyperlinks.</td>
+                </tr>
+                <tr>
+                    <td><strong>Yasar Imtiaz &amp; Israel Okuneye</strong></td>
+                    <td>Include measurable project outcomes, architecture visuals, GitHub source links, contact info, and career aspirations.</td>
+                    <td>Added measurable outcome metric strips to every artifact, direct GitHub/email contact links in the header, and a Long-Term Career Aspirations statement in the bio section.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
 
 </div>
 
